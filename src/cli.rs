@@ -16,20 +16,17 @@ use std::fmt::Debug;
 #[clap(verbatim_doc_comment)]
 /// Format filenames according to a chosen naming convention.
 ///
-/// For each file/path (of any kind) given as argument, change the filename
+/// For each path given as argument, change the file name
 /// (i.e. the base of the path) according to the selected naming convention.
 ///
 /// WARNING! This program is dangerous.
-/// Changing filenames is error prone and may cause undesired consequences
-/// (some files are expected to have the name they have and not something else!).
-/// fmtna's solves these problems by:
-///     1. Asking you what to do when conflicts happen (the program
-///        wants to change a path to an already existing path).
-///     2. Backing up the filename changes and allowing you to revert
-///        the changes partially or completely.
-///     3. Giving you ways to exclude some filenames from formatting.
-/// Still, fmtna can't stop you from shooting yourself in the foot.
-/// It can go as far as corrupting your system.
+/// Changing paths may cause problems, potentially corrupting your system.
+/// fmtna mitigates potential problems by:
+/// - Asking you what to do when there is a conflict: the program
+///    wants to change a path to an already existing path.
+/// - Backing up the changes to allow you to revert the changes
+///    partially or completely.
+/// - Giving you ways to specify paths that should not be formatted.
 pub struct Cli {
     #[command(subcommand)]
     /// The subcommand.

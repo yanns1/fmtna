@@ -77,7 +77,7 @@ impl Data {
 
         // Absolutize paths.
         let files: anyhow::Result<Vec<_>> = cli
-            .files
+            .paths
             .iter()
             .map(|f| -> anyhow::Result<PathBuf> {
                 let new_f = f.absolutize().with_context(|| {
@@ -122,7 +122,7 @@ mod tests {
             // Cli takes precedence
             TestCase {
                 cli: DefaultArgs {
-                    files: vec![],
+                    paths: vec![],
                     naming_convention: Some(NamingConvention::CamelCase),
                     recursive: true,
                     keep_dots: true,
@@ -150,7 +150,7 @@ mod tests {
             // When option not defined via Cli, backup to Cfg
             TestCase {
                 cli: DefaultArgs {
-                    files: vec![],
+                    paths: vec![],
                     naming_convention: None,
                     recursive: false,
                     keep_dots: false,
@@ -178,7 +178,7 @@ mod tests {
             // A mix of options coming from Cli and others from Cfg
             TestCase {
                 cli: DefaultArgs {
-                    files: vec![],
+                    paths: vec![],
                     naming_convention: Some(NamingConvention::CamelCase),
                     recursive: true,
                     keep_dots: false,

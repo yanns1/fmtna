@@ -7,7 +7,7 @@ use super::edit::EditCli;
 
 #[derive(Args, Clone, Debug, PartialEq, Eq)]
 #[clap(verbatim_doc_comment)]
-/// Exclude filenames matching the given patterns when formatting.
+/// Exclude paths matching the given patterns when formatting.
 ///
 /// Exclude patterns are specified in the configuration file exclude.txt.
 /// This subcommand allows to add/remove entries to/from this file from the
