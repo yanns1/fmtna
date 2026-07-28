@@ -21,39 +21,21 @@ Supported naming conventions are:
 
 It should be cross-platform, but has only been tested on Linux (more specifically Linux Mint 21.2) and Windows 11.
 
-## Contents
-
-- [Installation](#installation)
-- [Usage](#usage)
-- [TODO](#todo)
-
 ## Installation
 
-### Download the executable from the Release page
+There are three ways to install fmtna:
 
-#### Prerequisites
-
-- None
-
-See <https://github.com/yanns1/fmtna/releases>.
-
-### Download fmtna from crates.io
-
-#### Prerequisites
-
-- You need Rust installed (more specifically cargo).
-
-Run `cargo install fmtna` in your terminal.
-
-### Build from source
-
-#### Prerequisites
-
-- You need Rust installed (more specifically cargo).
-- You need Git installed.
-
-Clone this repo and run `./install.sh` from the root of the repo (you might need to give the script executable permission).
-`install.sh` builds the project using cargo then makes a symlink at `~/.local/bin/fmtna` targeting the executable produced.
+1. Download the executable from the [Release page](https://github.com/yanns1/fmtna/releases)
+   and put it somewhere reachable from your PATH.
+1. Download from crates.io with the command `cargo install fmtna`. You need
+   Rust (including the build system cargo) installed on your system.
+1. Build from source. You need Rust (including the build system cargo) and Git
+   installed on your system. Clone this repository and run the `install.sh`
+   script at the root of the project (after having given the script execute
+   permission). The script requires GNU bash at `/bin/sh`, but should not be
+   difficult to translate to other shells/systems. `install.sh` builds the project
+   using cargo then makes a symlink at `~/.local/bin/fmtna` targeting the produced
+   executable.
 
 ## Usage
 
@@ -142,31 +124,3 @@ Options:
   -V, --version
           Print version
 ```
-
-## TODO
-
-- User-defined naming convention?
-  Have the user write its own Rust module, include it in fmtna (build script is probably the way to go) then recompile.
-- *Integration tests*: Cumbersome given that many uses of the app are interactive.
-  Furthermore, the codebase is relatively small, so I am rather confident in it.
-  But in case I want to do integration tests, here are useful ideas:
-
-  - Before starting to write tests, think about what is worth testing, partition
-    the input space wisely.
-  - Making the application's code more generic can help for testing (for example
-    being generic over `Read` and `Write` traits).
-    See <https://rust-cli.github.io/book/tutorial/testing.html>.
-  - [assert_fs](https://docs.rs/assert_fs/latest/assert_fs/): Filesystem fixtures
-    and assertions for testing.
-  - [assert_cmd](https://docs.rs/assert_cmd/latest/assert_cmd/): Easy command
-    initialization and assertions.
-  - [predicates](https://docs.rs/predicates/latest/predicates/): Composable
-    first-order predicate functions.
-  - [lit](https://docs.rs/lit/latest/lit/): A reusable testing tool, inspired by
-    LLVM’s lit tool. It defines a DSL for matching text outputs easily.
-    See <https://www.neilhenning.dev/posts/rust-lit/> also.
-  - [rexpect](https://docs.rs/rexpect/latest/rexpect/): Assert against the output
-    of an interactive CLI, and send input back to it. See
-    <https://www.rustadventure.dev/building-a-digital-garden-cli/clap-v4/testing-interactive-clis-with-rexpect>
-    for a simple tutorial.
-
