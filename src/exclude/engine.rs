@@ -1,8 +1,8 @@
+use super::ExcludeCli;
 use super::add;
 use super::cli::ExcludeCommand;
 use super::del;
 use super::edit;
-use super::ExcludeCli;
 use crate::cfg::Cfg;
 use crate::engine::Engine;
 

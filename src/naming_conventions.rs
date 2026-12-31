@@ -1,15 +1,12 @@
 //! Naming conventions and corresponding converters.
 
 use clap::ValueEnum;
-use lazy_static::lazy_static;
 use serde::Deserialize;
 use serde::Serialize;
 use std::fmt::Debug;
 use unidecode::unidecode;
 
-lazy_static! {
-    static ref SEPARATORS: [char; 7] = ['_', '-', '.', ' ', '\t', '\r', '\n'];
-}
+const SEPARATORS: [char; 7] = ['_', '-', '.', ' ', '\t', '\r', '\n'];
 
 #[derive(ValueEnum, Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 /// The supported naming conventions a filename can be rewritten into.

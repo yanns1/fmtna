@@ -2,13 +2,12 @@ use super::RevertCli;
 use crate::cfg::Cfg;
 use crate::engine::Engine;
 use crate::paths::HISTORY_DIR_PATH;
-use crate::prompt::{already_exist_prompt, error_prompt, AlreadyExistPromptOptions};
+use crate::prompt::{AlreadyExistPromptOptions, already_exist_prompt, error_prompt};
 use crate::revert::data::Data;
 use crate::utils::{backup, file_is_empty, get_now_str, overwrite, skip};
-use anyhow::anyhow;
 use anyhow::Context;
+use anyhow::anyhow;
 use crossterm::style::Stylize;
-use lazy_static::lazy_static;
 use linecount;
 use regex::Regex;
 use rev_lines::RevLines;
@@ -16,11 +15,10 @@ use std::fs;
 use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::path::PathBuf;
+use std::sync::LazyLock;
 
-lazy_static! {
-    static ref HISTORY_LINE_RE: Regex =
-        Regex::new(r"\((?<op>.)\)\s+(?<from>.*)\s+->\s+(?<to>.*)\s*").unwrap();
-}
+static HISTORY_LINE_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\((?<op>.)\)\s+(?<from>.*)\s+->\s+(?<to>.*)\s*").unwrap());
 
 /// Returns the engine for the revert subcommand, parameterized by `cli` and `cfg`.
 ///

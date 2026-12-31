@@ -1,6 +1,6 @@
 use std::fs;
 
-use clap::{crate_name, Parser};
+use clap::{Parser, crate_name};
 use fmtna::cfg::Cfg;
 use fmtna::cli::Cli;
 use fmtna::engine::get_engine;

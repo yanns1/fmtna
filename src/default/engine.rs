@@ -4,7 +4,7 @@ use crate::cfg::Cfg;
 use crate::engine::Engine;
 use crate::naming_conventions::apply_nc;
 use crate::paths::HISTORY_DIR_PATH;
-use crate::prompt::{already_exist_prompt, error_prompt, AlreadyExistPromptOptions};
+use crate::prompt::{AlreadyExistPromptOptions, already_exist_prompt, error_prompt};
 use crate::utils::{backup, file_is_empty, get_now_str, overwrite, skip};
 use anyhow::Context;
 use crossterm::style::Stylize;
