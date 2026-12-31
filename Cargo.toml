@@ -8,7 +8,7 @@ description = "Format filenames according to a chosen naming convention."
 readme = "README.md"
 repository = "https://github.com/yanns1/fmtna"
 license = "GPL-3.0"
-keywords = ["format", "filenames", "naming convention"]
+keywords = ["format", "filenames"]
 categories = ["command-line-utilities"]
 exclude = [
     ".github/*",
