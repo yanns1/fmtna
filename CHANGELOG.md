@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-31
+
+### Changed
+
+- Bumped the Rust edition to 2024, and set the Minimum Supported Rust
+  Version to 1.85.1.
+- Fixed typos in documentation, and improved the wording of the README.
+- Updated dependencies and did some refactoring, without breaking change.
+
 ## [1.0.3] - 2024-11-15
 
 ### Fixed
@@ -56,4 +65,5 @@ Fixed a number of bugs that happened on Windows:
 [1.0.1]: https://github.com/yanns1/fmtna/compare/v1.0.0...v1.0.1
 [1.0.2]: https://github.com/yanns1/fmtna/compare/v1.0.1...v1.0.2
 [1.0.3]: https://github.com/yanns1/fmtna/compare/v1.0.2...v1.0.3
-[unreleased]: https://github.com/yanns1/fmtna/compare/v1.0.3...HEAD
+[1.0.4]: https://github.com/yanns1/fmtna/compare/v1.0.3...v1.0.4
+[unreleased]: https://github.com/yanns1/fmtna/compare/v1.0.4...HEAD
