@@ -1,7 +1,7 @@
 [package]
 name = "fmtna"
 version = "1.0.3"
-edition = "2021"
+edition = "2024"
 authors = ["Yann Salmon"]
 description = "A CLI app to format filenames according to a chosen naming convention."
 readme = "README.md"
