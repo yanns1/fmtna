@@ -6,9 +6,8 @@
 [![docs.rs docs](https://img.shields.io/badge/docs-latest-blue?style=flat-square)](https://docs.rs/fmtna)
 [![License](https://img.shields.io/badge/license-GPL%203.0-blue?style=flat-square)](https://github.com/yanns1/fmtna/blob/main/LICENSE)
 
-A CLI app to format filenames according to a chosen naming convention.
-
-This is for people that want to make their filenames as consistent as possible.
+*fmtna* formats filenames according to a chosen naming convention, helping you
+keep your filenames consistent.
 
 Supported naming conventions are:
 
@@ -19,23 +18,23 @@ Supported naming conventions are:
 - lowercase
 - UPPERCASE
 
-It should be cross-platform, but has only been tested on Linux (more specifically Linux Mint 21.2) and Windows 11.
+The program is designed to be cross-platform, but has only been tested on Linux
+(specifically Linux Mint 21.2) and Windows 11.
 
 ## Installation
 
-There are three ways to install fmtna:
+There are three ways to install `fmtna`:
 
 1. Download the executable from the [Release page](https://github.com/yanns1/fmtna/releases)
    and put it somewhere reachable from your PATH.
-1. Download from crates.io with the command `cargo install fmtna`. You need
+1. Download from `crates.io` with the command `cargo install fmtna`. You need
    Rust (including the build system cargo) installed on your system.
 1. Build from source. You need Rust (including the build system cargo) and Git
    installed on your system. Clone this repository and run the `install.sh`
    script at the root of the project (after having given the script execute
    permission). The script requires GNU bash at `/bin/sh`, but should not be
    difficult to translate to other shells/systems. `install.sh` builds the project
-   using cargo then makes a symlink at `~/.local/bin/fmtna` targeting the produced
-   executable.
+   using cargo then copies the executable at `~/.local/bin/fmtna`.
 
 ## Usage
 
@@ -44,41 +43,38 @@ Everything is explained in `fmtna --help`.
 ```text
 Format filenames according to a chosen naming convention.
 
-For each file/path (of any kind) given as argument, change the filename
+For each path given as argument, change the file name
 (i.e. the base of the path) according to the selected naming convention.
 
 WARNING! This program is dangerous.
-Changing filenames is error prone and may cause undesired consequences
-(some files are expected to have the name they have and not something else!).
-fmtna's solves these problems by:
-    1. Asking you what to do when conflicts happen (the program
-       wants to change a path to an already existing path).
-    2. Backing up the filename changes and allowing you to revert
-       the changes partially or completely.
-    3. Giving you ways to exclude some filenames from formatting.
-Still, fmtna can't stop you from shooting yourself in the foot.
-It can go as far as corrupting your system.
+Changing paths may cause problems, potentially corrupting your system.
+fmtna mitigates potential problems by:
+- Asking you what to do when there is a conflict: the program
+   wants to change a path to an already existing path.
+- Backing up the changes to allow you to revert the changes
+   partially or completely.
+- Giving you ways to specify paths that should not be formatted.
 
-Usage: fmtna [OPTIONS] [FILES]...
+Usage: fmtna [OPTIONS] [PATHS]...
        fmtna <COMMAND>
 
 Commands:
-  exclude  Exclude filenames matching the given patterns when formatting.
-  revert   Revert filename changes.
+  exclude  Exclude paths matching the given patterns when formatting.
+  revert   Revert path changes.
   help     Print this message or the help of the given subcommand(s)
 
 Arguments:
-  [FILES]...
-          A list of files (of any kind) for which to format the name.
+  [PATHS]...
+          A list of paths for which to format the name.
 
-          If no file is given, nothing will happen and the program will exit gracefully.
+          If no path is given, nothing will happen and the program will exit gracefully.
 
 Options:
   -n, --naming-convention <NAMING_CONVENTION>
           The naming convention to use.
 
-          The default is "snake_case".
-          If one is specified in the config file, it will be used instead.
+          The default is: snake_case.
+          If one is specified in the config file, it will be used as the default instead.
 
           Possible values:
           - camelCase:  The camelCase naming convention
@@ -89,33 +85,34 @@ Options:
           - UPPER:      The UPPERCASE naming convention
 
   -r, --recursive
-          Recursively format filenames within directories.
+          Recursively format paths within directories.
 
           For arguments that are directories, the default is to treat them like
           any other file, that is format their names.
-          By using this flag, every file (directories included) within each of
+          By using this flag, every path (directories included) within each of
           the directories will be formatted as well.
 
       --keep-dots
-          Don't treat dots as separators, let them as is.
+          Do not treat dots as separators, let them as is.
 
-          A separator is a character indicating a break between words.
+          A separator is a character separating words.
           The characters "_", "-", "." and spaces are considered separators
-          and may change according to the chosen naming convention, unless
-          this flag is used.
+          and may change according to the chosen naming convention. Using
+          this flag removes the dot from the list of separators, and thus
+          keep dots unchanged.
 
       --keep-special-chars
           Keep special characters.
 
           By special characters we mean characters that are neither alphanumeric
           nor separators ("_", "-", "." and spaces).
-          If not set, special characters are removed with the exception of some
+          If not set, special characters are removed, with the exception of some
           accented letters that are replaced by their non-accented variants.
 
       --keep-unicode
           Keep Unicode (more precisely, non-ASCII) characters.
 
-          When not set, convert unicode characters to their closest ASCII
+          When not set, unicode characters are converted to their closest ASCII
           counterparts using <https://crates.io/crates/unidecode>.
 
   -h, --help
