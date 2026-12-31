@@ -33,7 +33,9 @@ pub fn file_is_empty(p: &Path) -> io::Result<bool> {
 
 /// Returns the current (local) date in format `%Y%m%d_%H%M%S%.9f`.
 pub fn get_now_str() -> String {
-    chrono::Local::now().format("%Y%m%d_%H%M%S%.9f").to_string()
+    jiff::ZonedDateTime::now()
+        .strftime("%Y%m%d_%H%M%S%.9f")
+        .to_string()
 }
 
 /// Skips filename rewriting when conflict encountered, i.e. when `new_path`
