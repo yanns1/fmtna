@@ -25,16 +25,13 @@ The program is designed to be cross-platform, but has only been tested on Linux
 
 There are three ways to install `fmtna`:
 
-1. Download the executable from the [Release page](https://github.com/yanns1/fmtna/releases)
+1. Download a prebuilt executable from the [GitHub Releases page](https://github.com/yanns1/fmtna/releases)
    and put it somewhere reachable from your PATH.
 1. Download from `crates.io` with the command `cargo install fmtna`. You need
    Rust (including the build system cargo) installed on your system.
 1. Build from source. You need Rust (including the build system cargo) and Git
-   installed on your system. Clone this repository and run the `install.sh`
-   script at the root of the project (after having given the script execute
-   permission). The script requires GNU bash at `/bin/sh`, but should not be
-   difficult to translate to other shells/systems. `install.sh` builds the project
-   using cargo then copies the executable at `~/.local/bin/fmtna`.
+   installed on your system. Clone this repository and run the `cargo install --path .`
+   at the root of the project.
 
 ## Usage
 
